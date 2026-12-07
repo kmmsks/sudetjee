@@ -8,16 +8,17 @@ website:
     pinned: true
     left:
       - href: index.qmd
-        text: Home
+        text: "2026"
       - about.qmd
+      
 format:
   html:
-    theme:
-      - darkly
-      - styles.scss
-      
+    theme: [darkly, styles.scss]
+    toc: false
+    code-tools: false
+
 execute:
   echo: false
   warning: false
   message: false
-
+  dev: svglite

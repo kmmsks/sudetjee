@@ -2,52 +2,105 @@
 title: "2026"
 ---
 
-:::: {.stat-grid}
-
-::: {.stat-card}
-[42]{.stat-value}
-
-[Ottelua]{.stat-label}
-:::
-
-::: {.stat-card}
-[128]{.stat-value}
-
-[Maalia]{.stat-label}
-:::
-
-::: {.stat-card}
-[28]{.stat-value}
-
-[Voittoa]{.stat-label}
-:::
-
-::::
-
-::: {.plot-card}
-
 ```{r}
-
-#| fig-width: 8
-#| fig-height: 4
-#| fig-format: svg
-#| dev-args: {bg: "transparent"}
+#| include: false
 
 source("setup.R")
 
+dy <- tulokset[vuosi == max(vuosi)]
 
-
-# create a dataset
-specie <- c(rep("sorgho" , 3) , rep("poacee" , 3) , rep("banana" , 3) , rep("triticum" , 3) )
-condition <- rep(c("normal" , "stress" , "Nitrogen") , 4)
-value <- abs(rnorm(12 , 0 , 15))
-data <- data.frame(specie,condition,value)
-
-ggplot(data, aes(fill=condition, y=value, x=specie, label = value |> round(0))) + 
-  geom_bar(position="stack", stat="identity")+
-  geom_text(size = 3, position = position_stack(vjust = 0.5))+
-  scale_fill_manual(values = sudet_palette) +
-  theme_sudet()
+tabs <- c(
+  "Kaikki ottelut",
+  sort(unique(na.omit(dy$tyyppi)))
+)
 ```
 
-:::
+```{r}
+#| results: asis
+#| fig-width: 6
+#| fig-height: 4
+
+cat("::::: {.panel-tabset}\n\n")
+
+for (tab in tabs) {
+
+  d <- if (tab == "Kaikki ottelut") {
+    dy
+  } else {
+    dy[tyyppi == tab]
+  }
+
+  s <- get_stats(d)
+
+  cat("## ", tab, "\n\n", sep = "")
+
+  # Tunnusluvut
+
+  cat(":::: {.stat-grid}\n\n")
+
+  values <- c(s$ottelut, s$maalit, s$voitot)
+  labels <- c("Ottelua", "Maalia", "Voittoa")
+
+  for (i in seq_along(values)) {
+    cat(
+      "::: {.stat-card}\n",
+      "[", values[i], "]{.stat-value}\n\n",
+      "[", labels[i], "]{.stat-label}\n",
+      ":::\n\n",
+      sep = ""
+    )
+  }
+
+  cat("::::\n\n")
+
+  # Yhteinen legenda
+
+  if (uniqueN(d$tyyppi) > 1) {
+
+    types <- sort(unique(d$tyyppi))
+
+    cat('<div class="plot-legend">\n')
+
+    for (type in types) {
+      cat(sprintf(
+        '<span class="legend-item">
+           <span class="legend-key" style="background-color: %s;"></span>
+           %s
+         </span>\n',
+        sudet_colors[type],
+        type
+      ))
+    }
+
+    cat("</div>\n\n")
+  }
+
+  # Kuviot
+
+  cat(":::: {.plot-grid}\n\n")
+
+  cat("::: {.plot-card}\n\n")
+  cat("### Ottelut\n\n")
+
+  print(
+    plot_results(d, "ottelut") +
+      theme(legend.position = "none")
+  )
+
+  cat("\n\n:::\n\n")
+
+  cat("::: {.plot-card}\n\n")
+  cat("### Maalit\n\n")
+
+  print(
+    plot_results(d, "maalit") +
+      theme(legend.position = "none")
+  )
+
+  cat("\n\n:::\n\n")
+
+  cat("::::\n\n")
+}
+
+cat(":::::\n")
+```

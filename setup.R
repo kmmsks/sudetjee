@@ -1,6 +1,7 @@
-
+library(data.table)
 library(ggplot2)
 library(magrittr)
+library(readxl)
 
 sudet_palette <- c(
   "#487B9B",
@@ -8,6 +9,83 @@ sudet_palette <- c(
   "#E1B77C",
   "#C96B68"
 )
+
+sudet_colors <- c(
+  "Hesacup"         = "#487B9B",
+  "Piirisarja"      = "#83B5A5",
+  "Harjoitusottelut" = "#E1B77C",
+  "Turnaukset"      = "#BC879B"
+)
+
+files <- list.files(
+  path = "tulokset",
+  pattern = "^[0-9]{4}\\.xlsx$",
+  full.names = TRUE
+)
+
+years <- tools::file_path_sans_ext(basename(files))
+
+tulokset <- rbindlist(lapply(files, function(f) {
+  d <- as.data.table(read_excel(f))
+  d[, vuosi := as.integer(tools::file_path_sans_ext(basename(f)))]
+  d
+}), use.names = TRUE)
+
+years <- sort(unique(tulokset$vuosi), decreasing = TRUE)
+
+get_stats <- function(dt) {
+  dt[, .(
+    ottelut    = .N,
+    maalit     = sum(maalit),
+    paastetyt  = sum(paastetyt),
+    voitot     = sum(maalit > paastetyt),
+    tasapelit  = sum(maalit == paastetyt),
+    tappiot    = sum(maalit < paastetyt)
+  )]
+}
+
+plot_results <- function(dt, group = "ottelut") {
+  
+  d <- dt[, .(
+    Voitot    = sum(maalit > paastetyt),
+    Tasapelit = sum(maalit == paastetyt),
+    Tappiot   = sum(maalit < paastetyt),
+    Tehdyt    = sum(maalit),
+    Päästetyt = sum(paastetyt)
+  ), by = tyyppi]
+  
+  vars <- if (group == "ottelut") {
+    c("Voitot", "Tasapelit", "Tappiot")
+  } else {
+    c("Tehdyt", "Päästetyt")
+  }
+  
+  d <- melt(
+    d,
+    id.vars = "tyyppi",
+    measure.vars = vars,
+    variable.name = "mittari",
+    value.name = "N"
+  )
+  
+  d[, mittari := factor(mittari, levels = vars)]
+  
+  ggplot(d, aes(x = mittari, y = N, fill = tyyppi)) +
+    geom_col(width = 0.8) +
+    geom_text(
+      aes(label = ifelse(N > 0, N, "")),
+      position = position_stack(vjust = 0.5),
+      colour = "#101211",
+      size = 5
+    ) +
+    scale_fill_manual(values = sudet_colors) +
+    labs(fill = NULL) +
+    theme_sudet() +
+    theme(
+      legend.position = if (uniqueN(dt$tyyppi) > 1)
+        "top" else "none"
+    )
+}
 
 theme_sudet <- function(base_size = 13) {
   theme_void(base_size = base_size) +
