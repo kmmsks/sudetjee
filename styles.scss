@@ -1,1 +1,166 @@
-/* css styles */
+/*-- scss:defaults --*/
+
+// Väripaletti
+
+$green:       #102D23;
+$dark-green:  #091C15;
+$black:       #101211;
+$white:       #F0F3EF;
+$muted:       #AABEB3;
+$blue:        #487B9B;
+$mint:        #83B5A5;
+$sand:        #E1B77C;
+$red:         #C96B68;
+$border:      #294438;
+
+// Sivuston värit
+
+$body-bg:     $green;
+$body-color:  $white;
+
+$primary:     $mint;
+$secondary:   $blue;
+
+$link-color:       $mint;
+$link-hover-color: $sand;
+
+$navbar-bg:   $dark-green;
+$navbar-fg:   $white;
+$navbar-hl:   $mint;
+
+$footer-bg:   $dark-green;
+$footer-fg:   $muted;
+
+$card-bg:      $black;
+$border-color: $border;
+
+// Typografia
+
+$font-family-sans-serif: "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 700;
+
+
+/*-- scss:rules --*/
+
+// Sivusto
+
+body {
+  background-color: $body-bg;
+  color: $body-color;
+}
+
+#quarto-content {
+  background-color: $body-bg;
+}
+
+main.content {
+  padding-top: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+#title-block-header {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+h1, h2, h3, h4 {
+  color: $body-color;
+  border-bottom: none;
+}
+
+.subtitle {
+  color: $muted;
+}
+
+// Navigaatio
+
+.navbar {
+  background-color: $navbar-bg;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.navbar-title {
+  color: $navbar-fg;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.navbar .nav-link {
+  color: $navbar-fg;
+}
+
+.navbar .nav-link.active {
+  color: $navbar-hl;
+}
+
+.navbar-logo {
+  max-height: 42px;
+}
+
+// Kuviolaatikot
+
+.plot-card {
+  background-color: $card-bg;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin: 1rem 0;
+}
+
+.plot-card img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+}
+
+.plot-card figcaption {
+  color: $muted;
+  text-align: center;
+}
+
+// Tunnuslukulaatikot
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.stat-card {
+  background-color: $card-bg;
+  border-radius: 10px;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-label {
+  color: $muted;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.stat-card p {
+  margin: 0;
+}
+
+// Mobiilinäkymä
+
+@media (max-width: 600px) {
+  .plot-card img {
+    max-height: none;
+    width: 100%;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+}

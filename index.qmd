@@ -1,14 +1,41 @@
 ---
-title: "sudetjee"
+title: "2026"
 ---
 
-This is a Quarto website.
+:::: {.stat-grid}
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+::: {.stat-card}
+[42]{.stat-value}
+
+[Ottelua]{.stat-label}
+:::
+
+::: {.stat-card}
+[128]{.stat-value}
+
+[Maalia]{.stat-label}
+:::
+
+::: {.stat-card}
+[28]{.stat-value}
+
+[Voittoa]{.stat-label}
+:::
+
+::::
+
+::: {.plot-card}
 
 ```{r}
-library(ggplot2)
-library(magrittr)
+
+#| fig-width: 8
+#| fig-height: 4
+#| fig-format: svg
+#| dev-args: {bg: "transparent"}
+
+source("setup.R")
+
+
 
 # create a dataset
 specie <- c(rep("sorgho" , 3) , rep("poacee" , 3) , rep("banana" , 3) , rep("triticum" , 3) )
@@ -18,7 +45,9 @@ data <- data.frame(specie,condition,value)
 
 ggplot(data, aes(fill=condition, y=value, x=specie, label = value |> round(0))) + 
   geom_bar(position="stack", stat="identity")+
-  geom_text(size = 3, position = position_stack(vjust = 0.5))
-
+  geom_text(size = 3, position = position_stack(vjust = 0.5))+
+  scale_fill_manual(values = sudet_palette) +
+  theme_sudet()
 ```
 
+:::

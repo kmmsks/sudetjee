@@ -5,18 +5,19 @@ project:
 website:
   title: "Sudet Jee"
   navbar:
+    pinned: true
     left:
       - href: index.qmd
         text: Home
       - about.qmd
-
 format:
   html:
     theme:
-      - cosmo
-      - brand
-    css: styles.scss
-    toc: true
-
-
+      - darkly
+      - styles.scss
+      
+execute:
+  echo: false
+  warning: false
+  message: false
 
