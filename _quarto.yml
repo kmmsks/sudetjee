@@ -16,6 +16,11 @@ format:
     theme: [darkly, styles.scss]
     toc: false
     code-tools: false
+    page-layout: full
+    grid:
+      body-width: 1200px
+      margin-width: 0px
+      sidebar-width: 0px
 
 execute:
   echo: false
