@@ -3,6 +3,10 @@ title: "Info"
 body-classes: info-page  
 ---
 
-## Sudet
+## Sudet Jee
 
-Jee Jee Jee
+Herttoniemen Toverit: [www.herto.fi](www.herto.fi){target="_blank"}
+
+### Tietoa sivustosta
+
+Tulokset ja tilastot

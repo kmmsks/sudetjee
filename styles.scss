@@ -15,7 +15,7 @@ $herto-red:   #E13C32;
 $herto-green: #00853D;
 $border:      #294438;
 $burgundy:    #963D50;
-
+$info-bg:     #E5E7E5;  
 // Sivuston värit
 
 $body-bg:     $green;
@@ -277,12 +277,33 @@ mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 
 // Info-sivu
 
+// Info-sivu
+
 body.info-page {
-  background-color: #FFFFFF;
-  color: $herto-red;
+  background-color: $info-bg;
+  color: $black;
 
   #quarto-content {
-    background-color: #FFFFFF;
+    background-color: $info-bg;
+    position: relative;
+    isolation: isolate;
+  }
+
+  #quarto-content::before {
+    content: "1921";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: clamp(8rem, 30vw, 30rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1;
+
+    color: rgba($dark-green, 0.08);
+    pointer-events: none;
+    z-index: -1;
   }
 
   h1, h2 {
@@ -292,7 +313,6 @@ body.info-page {
   h3, h4 {
     color: $black;
   }
-
 
   a {
     color: $herto-green;
