@@ -7,6 +7,7 @@ title: "2026"
 
 source("setup.R")
 
+#valimuistin ohitus mobiilia varten
 knitr::opts_chunk$set(
   fig.path = paste0(
     "figures/",

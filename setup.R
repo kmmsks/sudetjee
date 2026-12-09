@@ -81,7 +81,12 @@ plot_results <- function(dt, group = "ottelut") {
   
   d[, mittari := factor(mittari, levels = vars)]
   
-  ggplot(d, aes(x = mittari, y = N, fill = tyyppi)) +
+  # Kokonaislukemat
+  totals <- d[, .(N = sum(N)), by = mittari]
+  
+  stacked <- uniqueN(dt$tyyppi) > 1
+  
+  p <- ggplot(d, aes(x = mittari, y = N, fill = tyyppi)) +
     geom_col(width = 0.8) +
     geom_text(
       aes(label = ifelse(N > 0, N, "")),
@@ -90,12 +95,31 @@ plot_results <- function(dt, group = "ottelut") {
       size = 5
     ) +
     scale_fill_manual(values = sudet_colors) +
+    scale_x_discrete(drop = FALSE) +
+    scale_y_continuous(
+      expand = expansion(mult = c(0, 0.15))
+    ) +
     labs(fill = NULL) +
     theme_sudet() +
     theme(
-      legend.position = if (uniqueN(dt$tyyppi) > 1)
-        "top" else "none"
+      legend.position = if (stacked) "top" else "none"
     )
+  
+  # Kokonaislukemat pinottujen palkkien päälle
+  if (stacked) {
+    p <- p +
+      geom_text(
+        data = totals,
+        aes(x = mittari, y = N, label = N),
+        inherit.aes = FALSE,
+        colour = "#F0F3EF",
+        fontface = "bold",
+        size = 5,
+        vjust = -0.5
+      )
+  }
+  
+  p
 }
 
 

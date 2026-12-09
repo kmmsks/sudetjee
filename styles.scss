@@ -137,6 +137,34 @@ h1, h2, h3, h4 {
   border: none;
   padding: 0;
 }
+
+
+// Väriselite
+
+.plot-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  color: $muted;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
 // Kuviolaatikot
 
 .plot-grid {
