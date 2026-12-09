@@ -2,6 +2,7 @@ library(data.table)
 library(ggplot2)
 library(magrittr)
 library(readxl)
+library(plotly)
 
 sudet_palette <- c(
   "#487B9B",
@@ -31,16 +32,26 @@ tulokset <- rbindlist(lapply(files, function(f) {
   d
 }), use.names = TRUE)
 
+tulokset[, tyyppi := tyyppi |> factor(
+  levels = c("p", "hc", "t", "h"),
+  labels = c(
+    "Piirisarja",
+    "Hesacup",
+    "Turnaukset",
+    "Harjoitusottelut"
+  )
+)]
+
 years <- sort(unique(tulokset$vuosi), decreasing = TRUE)
 
 get_stats <- function(dt) {
   dt[, .(
-    ottelut    = .N,
-    maalit     = sum(maalit),
-    paastetyt  = sum(paastetyt),
-    voitot     = sum(maalit > paastetyt),
-    tasapelit  = sum(maalit == paastetyt),
-    tappiot    = sum(maalit < paastetyt)
+    ottelut   = .N,
+    maalit    = sum(maalit, na.rm = TRUE),
+    paastetyt = sum(paastetyt, na.rm = TRUE),
+    voitot    = sum(maalit > paastetyt, na.rm = TRUE),
+    tasapelit = sum(maalit == paastetyt, na.rm = TRUE),
+    tappiot   = sum(maalit < paastetyt, na.rm = TRUE)
   )]
 }
 
@@ -86,6 +97,8 @@ plot_results <- function(dt, group = "ottelut") {
         "top" else "none"
     )
 }
+
+
 
 theme_sudet <- function(base_size = 13) {
   theme_void(base_size = base_size) +

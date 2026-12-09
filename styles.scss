@@ -12,7 +12,9 @@ $mint:        #83B5A5;
 $sand:        #E1B77C;
 $red:         #C96B68;
 $herto-red:   #E13C32;
+$herto-green: #00853D;
 $border:      #294438;
+$burgundy:    #963D50;
 
 // Sivuston värit
 
@@ -81,7 +83,7 @@ h1, h2, h3, h4 {
   background-color: $navbar-bg;
   padding-top: 0.2rem;
   padding-bottom: 0.2rem;
-  border-bottom: 3px solid $herto-red;
+  border-bottom: 4px solid $burgundy;
 }
 
 .navbar-title {
@@ -119,9 +121,16 @@ h1, h2, h3, h4 {
 }
 
 .panel-tabset > .nav-tabs .nav-link.active {
-  background-color: $red;
-  color: $white;
+  background-color: $white;
+  color: $black;
   font-weight: 700;
+  border: none;
+  border-radius: 8px;
+}
+
+.panel-tabset > .nav-tabs .nav-link.active::before {
+  content: "⚽";
+  margin-right: 0.4rem;
 }
 
 .panel-tabset > .tab-content {
@@ -204,6 +213,62 @@ h1, h2, h3, h4 {
 
 .stat-card p {
   margin: 0;
+}
+
+.plot-grid::before {
+  content: "1921\A ⚽";
+  white-space: pre;
+  grid-column: 1 / -1;
+  order: 1;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: $border;
+  margin-top: -1rem;
+}
+.plot-grid::after {
+  order: 2;
+  margin-top: -5rem;
+}
+
+.plot-grid::after {
+  content: "";
+  grid-column: 1 / -1;
+  display: block;
+
+  width: 95%;
+ height: 105px;
+  margin: -3rem auto 0;
+
+  background-color: $burgundy;
+
+mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 105'%3E%3Cg fill='none' stroke='black' stroke-width='4'%3E%3Cpath d='M15 8 Q300 118 585 8'/%3E%3Cpath d='M15 19 Q300 129 585 19'/%3E%3Cpath d='M15 30 Q300 140 585 30'/%3E%3C/g%3E%3C/svg%3E")
+  center / 100% 100% no-repeat;
+}
+
+// Info-sivu
+
+body.info-page {
+  background-color: #FFFFFF;
+  color: $herto-red;
+
+  #quarto-content {
+    background-color: #FFFFFF;
+  }
+
+  h1, h2 {
+    color: $herto-green;
+  }
+
+  h3, h4 {
+    color: $black;
+  }
+
+
+  a {
+    color: $herto-green;
+  }
 }
 
 // Mobiilinäkymä

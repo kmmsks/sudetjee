@@ -1,5 +1,8 @@
 ---
-title: "About"
+title: "Info"
+body-classes: info-page  
 ---
 
-About this site
+## Sudet
+
+Jee Jee Jee

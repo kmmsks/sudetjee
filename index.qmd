@@ -11,9 +11,10 @@ dy <- tulokset[vuosi == max(vuosi)]
 
 tabs <- c(
   "Kaikki ottelut",
-  sort(unique(na.omit(dy$tyyppi)))
+  levels(dy$tyyppi)
 )
 ```
+
 
 ```{r}
 #| results: asis
@@ -57,7 +58,7 @@ for (tab in tabs) {
 
   if (uniqueN(d$tyyppi) > 1) {
 
-    types <- sort(unique(d$tyyppi))
+    types <- levels(droplevels(d$tyyppi))
 
     cat('<div class="plot-legend">\n')
 
