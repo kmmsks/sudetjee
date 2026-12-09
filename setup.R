@@ -4,18 +4,18 @@ library(magrittr)
 library(readxl)
 library(plotly)
 
-sudet_palette <- c(
-  "#487B9B",
-  "#83B5A5",
-  "#E1B77C",
-  "#C96B68"
-)
-
 sudet_colors <- c(
   "Hesacup"         = "#487B9B",
   "Piirisarja"      = "#83B5A5",
   "Harjoitusottelut" = "#E1B77C",
   "Turnaukset"      = "#BC879B"
+)
+
+sudet_colors <- c(
+  "Piirisarja"       = "#65B98B",
+  "Hesacup"          = "#6D9FC5",
+  "Turnaukset"       = "#C96B68",
+  "Harjoitusottelut" = "#E1B77C"
 )
 
 files <- list.files(
