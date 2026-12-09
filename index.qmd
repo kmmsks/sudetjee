@@ -48,8 +48,8 @@ for (tab in tabs) {
 
   cat(":::: {.stat-grid}\n\n")
 
-  values <- c(s$ottelut, s$maalit, s$voitot)
-  labels <- c("Ottelua", "Maalia", "Voittoa")
+  values <- c(s$ottelut, s$voitot, s$maalit)
+  labels <- c("Ottelua", "Voittoa", "Maalia")
 
   for (i in seq_along(values)) {
     cat(
